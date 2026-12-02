@@ -143,8 +143,30 @@
     if (params.get("form") === "sent") {
       err.textContent = "Dziękujemy. Wiadomość została wysłana - odezwiemy się wkrótce.";
       err.style.color = "#8ee4ad";
-      if (window.umami) umami.track("formularz", { podstrona: "/" });
-      history.replaceState(null, "", "/#kontakt");
+      function clearFormSentParam() {
+        history.replaceState(null, "", "/#kontakt");
+      }
+      function trackFormSuccess() {
+        if (window.umami) {
+          umami.track("formularz", { podstrona: "/" });
+          clearFormSentParam();
+          return true;
+        }
+        return false;
+      }
+      function waitForUmami(attemptsLeft) {
+        if (trackFormSuccess()) return;
+        if (attemptsLeft <= 0) {
+          clearFormSentParam();
+          return;
+        }
+        setTimeout(function () { waitForUmami(attemptsLeft - 1); }, 300);
+      }
+      function startFormTrack() {
+        waitForUmami(10);
+      }
+      if (document.readyState === "complete") startFormTrack();
+      else window.addEventListener("load", startFormTrack);
     }
     form.addEventListener("submit", function (e) {
       var name = (document.getElementById("cf-name").value || "").trim();
