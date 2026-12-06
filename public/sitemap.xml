@@ -2,32 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://atb-bud.pl/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://atb-bud.pl/nadzor-inwestorski-opole.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://atb-bud.pl/nadzor-inwestorski-opole</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://atb-bud.pl/roboty-budowlane-opole.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://atb-bud.pl/roboty-budowlane-opole</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://atb-bud.pl/realizacje.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://atb-bud.pl/kosztorysy-budowlane-opole</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://atb-bud.pl/kosztorysy-budowlane-opole.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://atb-bud.pl/realizacje</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://atb-bud.pl/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://atb-bud.pl/privacy</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

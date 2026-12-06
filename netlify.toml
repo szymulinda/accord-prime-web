@@ -6,3 +6,47 @@
 # Site settings → Forms → Form notifications → Email notification
 # Recipient: atb-bud@o2.pl
 # Event: New form submission (form name: kontakt)
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Pretty URLs: /x.html → /x (force, nawet gdy plik .html istnieje)
+[[redirects]]
+  from = "/nadzor-inwestorski-opole.html"
+  to = "/nadzor-inwestorski-opole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/roboty-budowlane-opole.html"
+  to = "/roboty-budowlane-opole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kosztorysy-budowlane-opole.html"
+  to = "/kosztorysy-budowlane-opole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/realizacje.html"
+  to = "/realizacje"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+# Ostatnia reguła: nieznane ścieżki → własna 404
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

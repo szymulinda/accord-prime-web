@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raporty i narzędzia SEO (lokalnie, nie publikować)
+atb-bud.pl-audit/
+claude-seo/
