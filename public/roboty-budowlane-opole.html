@@ -111,27 +111,29 @@
 .cta-box{margin-top:48px;background:var(--ink);color:#fff;border-radius:8px;padding:36px;display:grid;gap:18px}.cta-box p{color:#c7d8cf;margin:0;max-width:640px}.cta-box h2{color:#fff;margin:0;text-transform:uppercase;font-size:clamp(1.4rem,3vw,2rem)}.cta-actions{display:flex;gap:12px;flex-wrap:wrap}.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #38c775;color:#8ee4ad;border-radius:5px;text-decoration:none;font-weight:800}
 .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}.gallery-folder{margin:0;border-radius:8px;background:#fff;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,44,29,.09)}.gallery-folder img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dce9e1}.gallery-caption{display:block;padding:18px 20px 20px;border-top:4px solid var(--green)}.gallery-folder strong{display:block;font-size:1.05rem;line-height:1.3}.gallery-folder span{display:block;margin-top:6px;color:var(--green2);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .footer{padding:26px 0 40px;display:flex;justify-content:space-between;gap:12px;color:#617168;font-size:.85rem;border-top:1px solid var(--line)}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer a{text-decoration:none;font-weight:700}.footer a:hover{color:var(--green2)}.footer-credit{color:inherit;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:10px 0}.footer-credit:hover,.footer-credit:focus-visible{text-decoration:underline}.footer-credit:focus-visible{outline:2px solid var(--green2);outline-offset:3px}
-@media(max-width:800px){.wrap{width:min(100% - 28px,980px)}.nav{height:112px}.brand-group{gap:10px}.brand img{width:104px;height:104px}.navlinks{gap:12px}.navlinks a:not(.pill){display:none}.navlinks .pill{padding:0 12px;font-size:.78rem}.top-phone{font-size:.78rem}.page-hero{padding:36px 0 40px}.gallery-grid{grid-template-columns:1fr}.footer{flex-direction:column}.cta-box{padding:28px 22px}}
+@media(max-width:800px){.wrap{width:min(100% - 28px,980px)}.nav{height:112px}.brand-group{gap:10px}.brand img{width:104px;height:104px}.navlinks{gap:12px}.site-header .nav-link{display:none}.navlinks .pill-call{padding:0 12px;font-size:.78rem}.page-hero{padding:36px 0 40px}.gallery-grid{grid-template-columns:1fr}.footer{flex-direction:column}.cta-box{padding:28px 22px}}
 </style>
+  <link rel="stylesheet" href="/site-chrome.css">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c8a67a92-afa8-45f7-b960-df1977412515" data-domains="atb-bud.pl"></script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-            <nav class="nav" aria-label="Główna nawigacja">
-        <div class="brand-group">
-          <a class="brand" href="/" aria-label="ATB-BUD - strona główna"><img src="logo-atb-bud.jpg" alt="ATB-BUD - Budujemy dla Ciebie" width="1024" height="1024" fetchpriority="high"></a>
-          <a class="top-phone" href="tel:+48605680745" aria-label="tel. 605 680 745" data-umami-event="telefon" data-umami-event-miejsce="naglowek">tel. 605 680 745</a>
-        </div>
-        <div class="navlinks">
-          <a href="/#uslugi">Usługi</a>
-          <a href="/realizacje">Realizacje</a>
-          <a href="/#obszar">Obszar działania</a>
-          <a class="pill" href="/#kontakt">Porozmawiajmy</a>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Główna nawigacja">
+      <div class="brand-group">
+        <a class="brand" href="/" aria-label="ATB-BUD - strona główna"><img src="/logo-atb-bud.jpg" alt="ATB-BUD - Budujemy dla Ciebie" width="1024" height="1024" fetchpriority="high"></a>
+        <a class="top-phone-text" href="tel:+48605680745" aria-label="tel. 605 680 745">605 680 745</a>
+      </div>
+      <div class="navlinks">
+        <a class="nav-link" href="/#uslugi">Usługi</a>
+        <a class="nav-link" href="/realizacje">Realizacje</a>
+        <a class="nav-link" href="/#obszar">Obszar działania</a>
+        <a class="pill pill-call" href="tel:+48605680745" aria-label="Zadzwoń 605 680 745" data-umami-event="telefon" data-umami-event-miejsce="naglowek"><svg class="icon-phone" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń</a>
+        <a class="nav-secondary" href="/?temat=roboty#kontakt">Porozmawiajmy</a>
+      </div>
+    </nav>
+  </div>
+</header>
 
 <main>
 <section class="page-hero"><div class="wrap">
@@ -192,9 +194,10 @@
 <details><summary>Czy zapewniacie gwarancję?</summary><p>Na usługi wykonawcze udzielamy 2 lat gwarancji. Szczegóły rękojmi i gwarancji potwierdzamy w umowie dla danej realizacji.</p></details>
 </div>
 
-<div class="cta-box"><h2>Porozmawiajmy o zakresie</h2><p>Opisz inwestycję - wrócimy z propozycją sposobu realizacji lub nadzoru. Możesz też zadzwonić: <a href="tel:+48605680745" style="color:#8ee4ad" data-umami-event="telefon" data-umami-event-miejsce="cta-podstrona">605 680 745</a>.</p><div class="cta-actions"><a class="pill" href="/#kontakt">Napisz przez formularz</a><a class="ghost" href="realizacje">Zobacz realizacje</a></div></div>
+<div class="cta-box"><h2>Porozmawiajmy o zakresie</h2><p>Opisz inwestycję - wrócimy z propozycją sposobu realizacji lub nadzoru. Możesz też zadzwonić: <a href="tel:+48605680745" style="color:#8ee4ad" data-umami-event="telefon" data-umami-event-miejsce="cta-podstrona">605 680 745</a>.</p><div class="cta-actions"><a class="pill" href="/?temat=roboty#kontakt">Napisz przez formularz</a><a class="ghost" href="realizacje">Zobacz realizacje</a></div></div>
 </article>
 </main>
   <footer class="wrap footer"><span>© 2026 ATB-BUD 2 Sp. z o.o. · NIP 7543130489 · Strona wykonana przez <a class="footer-credit" href="https://szymonjurkun.pl">Szymon Jurkun</a></span><span class="footer-links"><a href="/">Strona główna</a><a href="privacy">RODO i polityka prywatności</a></span></footer>
+  <script defer src="/site-chrome.js"></script>
 </body>
 </html>
