@@ -45,6 +45,24 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/dachy-plaskie-opole.html"
+  to = "/dachy-plaskie-opole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/przeglady-okresowe-budynkow-opole.html"
+  to = "/przeglady-okresowe-budynkow-opole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/odbior-techniczny-mieszkania-opole.html"
+  to = "/odbior-techniczny-mieszkania-opole"
+  status = 301
+  force = true
+
 # Ostatnia reguła: nieznane ścieżki → własna 404
 [[redirects]]
   from = "/*"
