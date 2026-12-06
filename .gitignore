@@ -26,3 +26,7 @@ dist-ssr
 # Raporty i narzędzia SEO (lokalnie, nie publikować)
 atb-bud.pl-audit/
 claude-seo/
+
+# SEO research / briefs (local only)
+seo-research/
+seo-briefs/
