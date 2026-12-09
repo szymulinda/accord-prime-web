@@ -1,6 +1,68 @@
 (function () {
   "use strict";
 
+  // --- Statystyki (Umami): kolejka, gdy skrypt Umami jeszcze sie nie zaladowal ---
+  var trackQueue = [];
+  function track(name, data) {
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track(name, data || {});
+    } else {
+      trackQueue.push([name, data || {}]);
+    }
+  }
+  (function flushQueue(attempts) {
+    if (window.umami && typeof window.umami.track === "function") {
+      while (trackQueue.length) {
+        var item = trackQueue.shift();
+        window.umami.track(item[0], item[1]);
+      }
+      return;
+    }
+    if (attempts > 0) setTimeout(function () { flushQueue(attempts - 1); }, 500);
+  })(40);
+
+  var pagePath = window.location.pathname || "/";
+
+  // Glebokosc przewiniecia: 50% i 90% strony, raz na wizyte strony
+  var scrollMarks = { 50: false, 90: false };
+  function onScrollDepth() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    var pct = (window.scrollY / max) * 100;
+    [50, 90].forEach(function (mark) {
+      if (!scrollMarks[mark] && pct >= mark) {
+        scrollMarks[mark] = true;
+        track("przewiniecie", { procent: mark, strona: pagePath });
+      }
+    });
+  }
+  window.addEventListener("scroll", onScrollDepth, { passive: true });
+
+  // Klikniecia: przejscie do formularza i linki zewnetrzne (bez elementow z data-umami-event)
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.hasAttribute("data-umami-event")) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("#kontakt") !== -1) {
+      var tm = href.match(/temat=([a-z]+)/);
+      track("cta-kontakt", {
+        strona: pagePath,
+        tekst: (a.textContent || "").trim().slice(0, 40),
+        temat: tm ? tm[1] : ""
+      });
+      return;
+    }
+    if (/^https?:\/\//i.test(href)) {
+      try {
+        var host = new URL(href).hostname.replace(/^www\./, "");
+        if (host && host !== window.location.hostname.replace(/^www\./, "")) {
+          track("link-zewnetrzny", { host: host, strona: pagePath });
+        }
+      } catch (err) {}
+    }
+  }, true);
+
   var header = document.getElementById("site-header");
   if (header) {
     var onScroll = function () {
@@ -30,7 +92,13 @@
   var miejscowosc = form.querySelector('[name="miejscowosc"]');
   var message = form.querySelector('[name="message"]');
 
+  var formStarted = false;
+  var stepsSeen = {};
   function setStep(n) {
+    if (n !== step && n > 1 && !stepsSeen[n]) {
+      stepsSeen[n] = true;
+      track("formularz-krok", { krok: n, temat: (tematInput && tematInput.value) || "" });
+    }
     step = n;
     panels.forEach(function (p) {
       p.classList.toggle("is-active", Number(p.getAttribute("data-wizard-panel")) === n);
@@ -61,6 +129,10 @@
       var group = btn.getAttribute("data-tile-group");
       var value = btn.getAttribute("data-value") || "";
       selectTile(group, value, btn);
+      if (!formStarted) {
+        formStarted = true;
+        track("formularz-start", { temat: group === "temat" ? value : (tematInput && tematInput.value) || "", strona: pagePath });
+      }
       if (group === "temat") setStep(2);
     });
   });
@@ -136,7 +208,16 @@
     }
     function trackFormSuccess() {
       if (window.umami) {
-        umami.track("formularz", { podstrona: "/" });
+        var details = {};
+        try { details = JSON.parse(sessionStorage.getItem("atb-form") || "{}"); } catch (e2) {}
+        umami.track("formularz", {
+          podstrona: "/",
+          temat: details.temat || "",
+          obiekt: details.obiekt || "",
+          kiedy: details.kiedy || "",
+          wejscie: details.wejscie || ""
+        });
+        try { sessionStorage.removeItem("atb-form"); } catch (e3) {}
         clearFormSentParam();
         return true;
       }
@@ -173,12 +254,14 @@
       e.preventDefault();
       setStep(1);
       if (err) err.textContent = "Wybierz temat zapytania.";
+      track("formularz-blad", { pole: "temat" });
       return;
     }
     if (!obiektInput || !obiektInput.value || !kiedyInput || !kiedyInput.value) {
       e.preventDefault();
       setStep(2);
       if (err) err.textContent = "Uzupełnij szczegóły zapytania.";
+      track("formularz-blad", { pole: "szczegoly" });
       return;
     }
     if (!name) {
@@ -194,6 +277,7 @@
     if (!phone && !email) {
       e.preventDefault();
       if (err) err.textContent = "Podaj telefon lub e-mail.";
+      track("formularz-blad", { pole: "kontakt" });
       return;
     }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -202,6 +286,15 @@
       return;
     }
     composeMessage();
+    try {
+      sessionStorage.setItem("atb-form", JSON.stringify({
+        temat: (tematInput && tematInput.value) || "",
+        obiekt: (obiektInput && obiektInput.value) || "",
+        kiedy: (kiedyInput && kiedyInput.value) || "",
+        wejscie: document.referrer ? new URL(document.referrer).pathname : ""
+      }));
+    } catch (e4) {}
+    track("formularz-wyslij", { temat: (tematInput && tematInput.value) || "" });
     if (err) err.textContent = "";
     var submitBtn = document.getElementById("cf-submit");
     if (submitBtn) submitBtn.disabled = true;
